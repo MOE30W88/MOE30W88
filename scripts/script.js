@@ -148,6 +148,64 @@ document.querySelectorAll('.project-card[data-project]').forEach((card) => {
   });
 });
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const hero = document.querySelector('.hero-visual');
+const parallaxLayers = [...hero.querySelectorAll('[data-parallax]')];
+let parallaxFrame = 0;
+
+function updateHeroParallax() {
+  parallaxFrame = 0;
+  if (reduceMotion.matches) return;
+  const bounds = hero.getBoundingClientRect();
+  const centerOffset = bounds.top + bounds.height / 2 - window.innerHeight / 2;
+  parallaxLayers.forEach((layer) => {
+    const depth = Number(layer.dataset.parallax);
+      layer.style.setProperty('--parallax-y', `${centerOffset * depth}px`);
+  });
+}
+
+function scheduleHeroParallax() {
+  if (!parallaxFrame) parallaxFrame = requestAnimationFrame(updateHeroParallax);
+}
+
+if (!reduceMotion.matches) {
+  window.addEventListener('scroll', scheduleHeroParallax, { passive: true });
+  window.addEventListener('resize', scheduleHeroParallax, { passive: true });
+  hero.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = hero.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    parallaxLayers.forEach((layer) => {
+      const depth = Number(layer.dataset.parallax);
+      layer.style.setProperty('--parallax-x', `${x * depth * 28}px`);
+      layer.style.setProperty('--parallax-pointer-y', `${y * depth * 20}px`);
+    });
+  });
+  hero.addEventListener('pointerleave', () => {
+    parallaxLayers.forEach((layer) => {
+      layer.style.setProperty('--parallax-x', '0px');
+      layer.style.setProperty('--parallax-pointer-y', '0px');
+    });
+    scheduleHeroParallax();
+  });
+  scheduleHeroParallax();
+
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.project-card[data-project]').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${y * -4}deg) rotateY(${x * 5}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      card.addEventListener('blur', () => { card.style.transform = ''; });
+    });
+  }
+}
+
 dialogClose.addEventListener('click', () => projectDialog.close());
 projectDialog.addEventListener('close', () => lastProjectCard?.focus());
 projectDialog.addEventListener('click', (event) => {

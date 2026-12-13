@@ -62,6 +62,7 @@ body { margin: 0; background: var(--bg); color: var(--text); transition: backgro
 .meta-line { width: 25px; height: 1px; background: var(--blue); }
 .meta-sep { color: #354253; }
 .hero-visual { order: 1; height: 340px; position: relative; display: grid; place-items: center; margin-top: 10px; }
+.hero-visual [data-parallax] { translate: var(--parallax-x, 0px) calc(var(--parallax-y, 0px) + var(--parallax-pointer-y, 0px)); will-change: translate; }
 .hero-visual:before { content: ""; position: absolute; inset: 8% 0; background: radial-gradient(ellipse, #0c3352aa 0, transparent 65%); }
 .hero-emblem { width: min(88%, 340px); position: relative; z-index: 1; filter: drop-shadow(0 22px 45px #0288dc35); animation: float 6s ease-in-out infinite; }
 .emblem-glow { width: 55%; position: absolute; aspect-ratio: 1; border-radius: 50%; background: #008bff27; filter: blur(65px); }
@@ -69,6 +70,10 @@ body { margin: 0; background: var(--bg); color: var(--text); transition: backgro
 .orbit-one { width: 84%; height: 54%; }
 .orbit-two { width: 96%; height: 69%; border-color: #172538; transform: rotate(28deg); }
 .orbit-dot { width: 6px; height: 6px; position: absolute; top: 20%; right: 17%; border-radius: 50%; background: var(--gold); box-shadow: 0 0 15px var(--gold); }
+.electron { width: 5px; height: 5px; position: absolute; z-index: 2; border-radius: 50%; background: #8ee7ff; box-shadow: 0 0 10px 2px #16b8ff9c; pointer-events: none; }
+.electron-one { top: 24%; left: 16%; animation: electron-drift-one 8s ease-in-out infinite alternate; }
+.electron-two { right: 13%; bottom: 28%; width: 4px; height: 4px; background: #ffcf70; box-shadow: 0 0 11px 2px #ffbe4399; animation: electron-drift-two 10s ease-in-out infinite alternate; }
+.electron-three { top: 61%; left: 12%; width: 3px; height: 3px; animation: electron-drift-three 7s ease-in-out infinite alternate; }
 .float-tag { display: flex; align-items: center; gap: 8px; position: absolute; z-index: 3; padding: 9px 10px; border: 1px solid #28384c; border-radius: 6px; background: #0c1420df; box-shadow: 0 12px 30px #0005; backdrop-filter: blur(12px); }
 .tag-code { top: 16%; left: 0; }
 .tag-speed { right: 0; bottom: 14%; }
@@ -95,6 +100,7 @@ body { margin: 0; background: var(--bg); color: var(--text); transition: backgro
 /* App cards */
 .project-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 .project-card { position: relative; overflow: hidden; padding-bottom: 44px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); cursor: pointer; transition: transform .3s, border-color .3s; }
+.project-card { transform-style: preserve-3d; will-change: transform; }
 .project-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .project-art { height: 260px; position: relative; display: grid; place-items: center; overflow: hidden; }
 .project-art img { width: min(70%, 230px); height: min(88%, 230px); position: relative; z-index: 1; object-fit: contain; filter: drop-shadow(0 14px 22px #0004); transition: transform .35s; }
@@ -224,6 +230,9 @@ html[data-theme="light"] .phone-screen:before { border-color: #c2d1e0; backgroun
 html[data-theme="light"] .phone-home-indicator { background: #40536a88; }
 
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes electron-drift-one { to { transform: translate3d(24px, -18px, 0); opacity: .45; } }
+@keyframes electron-drift-two { to { transform: translate3d(-22px, 15px, 0); opacity: .55; } }
+@keyframes electron-drift-three { to { transform: translate3d(16px, 20px, 0); opacity: .35; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes scroll { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(8px); } }
 
@@ -313,7 +322,7 @@ html[data-theme="light"] .phone-home-indicator { background: #40536a88; }
 @media (hover: hover) and (pointer: fine) {
   .button:hover { transform: translateY(-2px); }
   .nav-links a:hover, .text-link:hover { color: var(--text); }
-  .project-card:hover { transform: translateY(-5px); border-color: #354b65; }
+  .project-card:hover { border-color: #354b65; }
   .project-card:hover .project-art img { transform: scale(1.045); }
   .project-card:hover .project-card-hint { color: var(--text); }
   .stack-item:hover { background: #121d2b; }
@@ -327,4 +336,5 @@ html[data-theme="light"] .dialog-close:hover, html[data-theme="light"] .gallery-
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .project-card { transform: none !important; }
 }
