@@ -13,27 +13,30 @@
     <header class="titulo">
       <p>IRONCAT STUDIOS</p>
       <h1>Moisés Soriano</h1>
-      <p class="sub">Juegos y aplicaciones móviles. Cada planeta es un proyecto.</p>
+      <p class="sub">Juegos y aplicaciones móviles. Explora mi universo.</p>
     </header>
     <img class="respaldo" src="../public/images/ironcat-emblem.png" alt="Emblema de IronCat Studios">
+    <div class="datos" aria-hidden="true"></div>
     <aside class="ficha" aria-live="polite" hidden>
       <button class="cerrar" type="button" aria-label="Volver al sistema">×</button>
       <h2></h2>
-      <p></p>
-      <small></small>
-      <a href="../index.html#proyectos">Ver proyecto ↗</a>
+      <div class="contenido"></div>
+      <div class="lunas"></div>
     </aside>
-    <div class="datos" aria-hidden="true" hidden></div>
     <div class="controles" hidden>
-      <button type="button" data-accion="vista" aria-pressed="false">Vista cenital</button>
-      <button type="button" data-accion="datos" aria-pressed="false">Datos</button>
+      <button type="button" data-accion="recorrido" aria-pressed="false">Recorrido</button>
+      <button type="button" data-accion="pausa" aria-pressed="false">Pausa</button>
+      <button type="button" data-accion="vista" aria-pressed="false">Vista 2D</button>
+      <button type="button" data-accion="datos" aria-pressed="true">Nombres</button>
       <button type="button" data-accion="acercar" aria-label="Acercar">+</button>
       <button type="button" data-accion="alejar" aria-label="Alejar">−</button>
     </div>
-    <nav class="planetas" aria-label="Proyectos"></nav>
+    <nav class="planetas" aria-label="Secciones"></nav>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="emblema.js"></script>
+  <script src="secciones.js"></script>
+  <script src="astros.js"></script>
   <script src="universo.js"></script>
 </body>
 </html>

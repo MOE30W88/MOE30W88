@@ -39,3 +39,16 @@ canvas:active { cursor: grabbing; }
   .controles { right: 0; left: 0; bottom: 116px; justify-content: center; }
   .ficha { bottom: 164px; }
 }
+
+/* Secciones */
+.ficha { max-height: 60%; overflow: auto; }
+.contenido ul { margin: 0 0 8px 18px; color: #c3cbe8; line-height: 1.7; }
+.lunas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.lunas button { font: inherit; font-size: .8rem; color: inherit; cursor: pointer; background: none; border: 1px solid var(--color); border-radius: 99px; padding: 6px 12px; }
+.datos span { text-shadow: 0 1px 4px #000; }
+@media (max-width: 700px) {
+  .planetas, .controles { gap: 4px; padding: 0 6px; }
+  .planetas button, .controles button { font-size: .75rem; padding: 6px 9px; }
+  .controles { bottom: 100px; flex-wrap: wrap; }
+  .ficha { bottom: 148px; max-height: 38%; }
+}
