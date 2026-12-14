@@ -142,7 +142,7 @@ const PROYECTOS = [
   escena.add(gato);
 
   // Cámara: órbita con arrastre, o siguiendo un planeta
-  const vista = { giro: 0, alto: movil ? .7 : .38, dist: 30, foco: 0 };
+  const vista = { giro: 0, alto: movil ? .7 : .38, dist: 30, foco: 0, zoom: 1 };
   let elegido = null, arrastre = null, base = 30;
   const centro = new THREE.Vector3();
 
@@ -159,6 +159,7 @@ const PROYECTOS = [
 
   function visitar(planeta) {
     elegido = planeta;
+    gsap.to(vista, { zoom: 1, duration: .4 });
     intro.progress(1);
     planetas.forEach(p => p.boton.setAttribute('aria-pressed', String(p === planeta)));
     ficha.hidden = !planeta;
@@ -190,7 +191,7 @@ const PROYECTOS = [
     arrastre.movido += Math.abs(dx) + Math.abs(dy);
     arrastre.x = e.clientX; arrastre.y = e.clientY;
     vista.giro -= dx * .005;
-    vista.alto = THREE.MathUtils.clamp(vista.alto + dy * .004, .08, 1.3);
+    vista.alto = THREE.MathUtils.clamp(vista.alto + dy * .004, .08, 1.5);
   });
   canvas.addEventListener('pointerup', e => {
     const planeta = arrastre && arrastre.movido < 8 && bajo(e);
@@ -198,6 +199,34 @@ const PROYECTOS = [
     arrastre = null;
   });
   canvas.addEventListener('pointercancel', () => { arrastre = null; });
+
+  // Controles de vista y etiquetas de datos
+  const datos = document.querySelector('.datos');
+  const etiquetas = planetas.map(p => {
+    const e = document.createElement('span');
+    e.style.setProperty('--color', p.color);
+    e.innerHTML = `<b>${p.nombre}</b>${p.tec}`;
+    datos.append(e);
+    return e;
+  });
+  const controles = document.querySelector('.controles');
+  controles.hidden = false;
+  controles.addEventListener('click', e => {
+    const boton = e.target.closest('button');
+    if (!boton) return;
+    intro.progress(1);
+    const accion = boton.dataset.accion;
+    if (accion === 'acercar' || accion === 'alejar') {
+      const zoom = THREE.MathUtils.clamp(vista.zoom * (accion === 'acercar' ? .8 : 1.25), .5, 1.6);
+      gsap.to(vista, { zoom, duration: quieto ? 0 : .5 });
+      return;
+    }
+    const activo = boton.getAttribute('aria-pressed') !== 'true';
+    boton.setAttribute('aria-pressed', String(activo));
+    if (accion === 'datos') datos.hidden = !activo;
+    if (accion === 'vista') gsap.to(vista, { alto: activo ? 1.5 : movil ? .7 : .38, giro: 0, zoom: activo ? 1.5 : 1, duration: quieto ? 0 : 1.2, ease: 'power3.inOut' });
+  });
+  const punto = new THREE.Vector3();
 
   const mezcla = { t: 0 };
   const ocultos = [sol, ...planetas.flatMap(p => [p.grupo, p.orbita])];
@@ -232,8 +261,13 @@ const PROYECTOS = [
     // en el gato se mira de frente; luego la cámara se inclina para ver las órbitas
     const alto = vista.alto * sol.scale.x;
     meta.set(Math.sin(vista.giro) * Math.cos(alto), Math.sin(alto), Math.cos(vista.giro) * Math.cos(alto));
-    camara.position.copy(mira).addScaledVector(meta, vista.dist);
+    camara.position.copy(mira).addScaledVector(meta, vista.dist * vista.zoom);
     camara.lookAt(mira);
     renderer.render(escena, camara);
+    if (!datos.hidden) planetas.forEach((p, i) => {
+      punto.copy(p.grupo.position).project(camara);
+      etiquetas[i].style.transform = `translate(${(punto.x + 1) / 2 * canvas.clientWidth}px, ${(1 - punto.y) / 2 * canvas.clientHeight}px) translate(-50%, 24px)`;
+      etiquetas[i].hidden = punto.z > 1;
+    });
   });
 })();

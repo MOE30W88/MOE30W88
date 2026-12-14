@@ -26,3 +26,16 @@ canvas:active { cursor: grabbing; }
 @media (max-width: 700px) {
   .ficha { right: 16px; left: 16px; top: auto; bottom: 116px; translate: none; width: auto; }
 }
+
+/* Controles de vista y etiquetas de datos */
+.controles { position: absolute; right: 12px; bottom: 76px; display: flex; gap: 6px; }
+.controles[hidden], .datos[hidden] { display: none; }
+.controles button { font: inherit; font-size: .8rem; color: inherit; cursor: pointer; background: #ffffff0d; border: 1px solid #ffffff26; border-radius: 8px; padding: 8px 12px; }
+.controles button[aria-pressed="true"] { border-color: #5cc8ff; background: #5cc8ff26; }
+.datos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.datos span { position: absolute; top: 0; left: 0; text-align: center; white-space: nowrap; font-size: .7rem; color: #a9b2d6; }
+.datos b { display: block; font-size: .8rem; color: var(--color); }
+@media (max-width: 700px) {
+  .controles { right: 0; left: 0; bottom: 116px; justify-content: center; }
+  .ficha { bottom: 164px; }
+}
