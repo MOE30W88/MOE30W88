@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05060f">
+  <title>Universo IronCat — Moisés Soriano</title>
+  <link rel="stylesheet" href="universo.css">
+</head>
+<body>
+  <main class="hero">
+    <canvas id="cielo" aria-hidden="true"></canvas>
+    <header class="titulo">
+      <p>IRONCAT STUDIOS</p>
+      <h1>Moisés Soriano</h1>
+      <p class="sub">Juegos y aplicaciones móviles. Cada planeta es un proyecto.</p>
+    </header>
+    <img class="respaldo" src="../public/images/ironcat-emblem.png" alt="Emblema de IronCat Studios">
+    <aside class="ficha" aria-live="polite" hidden>
+      <button class="cerrar" type="button" aria-label="Volver al sistema">×</button>
+      <h2></h2>
+      <p></p>
+      <small></small>
+      <a href="../index.html#proyectos">Ver proyecto ↗</a>
+    </aside>
+    <nav class="planetas" aria-label="Proyectos"></nav>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="emblema.js"></script>
+  <script src="universo.js"></script>
+</body>
+</html>
