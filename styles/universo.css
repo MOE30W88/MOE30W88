@@ -69,3 +69,9 @@ body { margin: 0; background: #05060f; font-family: system-ui, sans-serif; }
 .universo .solo-lectores:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .universo .solo-lectores:focus-within { position: absolute; top: 8px; left: 8px; z-index: 2; }
 .universo .solo-lectores a { color: #5cc8ff; }
+
+/* Retrato en la ventana Sobre mí */
+.universo .ficha .retrato { display: block; width: 120px; height: 120px; margin: 6px auto 4px; border-radius: 50%; object-fit: cover; border: 2px solid #5cc8ff; }
+.universo .ficha a { overflow-wrap: anywhere; }
+.universo .ficha a { color: #5cc8ff; }
+@media (min-width: 701px) { .universo .ficha:has(.retrato) { width: 440px; max-height: 76%; } }

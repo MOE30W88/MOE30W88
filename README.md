@@ -27,7 +27,7 @@ Juego de palabras y mímica controlado inclinando el teléfono. Incluye partidas
 
 **Tecnologías:** Unity 6, C#, uGUI, JSON y sensor de inclinación.
 
-### Astrolabio
+### Ad Astra
 
 Reloj astronómico interactivo para Android con vistas de astrolabio, día y noche, zodiaco, calendario, rotación, lunario y sistema solar. Permite elegir lugar y fecha y configurar avisos locales de eventos.
 
@@ -57,4 +57,4 @@ No requiere dependencias. Abre `index.html` en el navegador o sirve esta carpeta
 
 ## Tecnologías del sitio
 
-El sitio de presentación está construido con HTML, CSS y JavaScript nativos. El stack web de Astrolabio es independiente: TypeScript, Vite y un renderizador Canvas 2D propio.
+El sitio de presentación está construido con HTML, CSS y JavaScript nativos. El stack web de Ad Astra es independiente: TypeScript, Vite y un renderizador Canvas 2D propio.
