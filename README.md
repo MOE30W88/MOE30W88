@@ -48,6 +48,7 @@ La página anterior se conserva en `secciones-anteriores.html` y los documentos 
 
 ## Páginas
 
+- `webs.html`: apps web y de escritorio (mismo formato que `apps.html`).
 - `apps.html`: galería de capturas. Para agregar una, guarda el `.webp` en `public/apps/<app>/` y añade su línea en la sección correspondiente.
 - `legal/index.html`: políticas de cada app.
 
