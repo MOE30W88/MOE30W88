@@ -51,6 +51,10 @@ La página anterior se conserva en `secciones-anteriores.html` y los documentos 
 - `apps.html`: galería de capturas. Para agregar una, guarda el `.webp` en `public/apps/<app>/` y añade su línea en la sección correspondiente.
 - `legal/index.html`: políticas de cada app.
 
+## Créditos
+
+Estrellas y constelaciones: [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD-3), ver `licencias/d3-celestial.txt`.
+
 ## Abrir localmente
 
 No requiere dependencias. Abre `index.html` en el navegador o sirve esta carpeta con cualquier servidor estático. Para las imágenes y las rutas de las páginas legales, conserva la estructura de carpetas del repositorio.
