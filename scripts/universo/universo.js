@@ -41,10 +41,10 @@
   escena.add(estrellas, sol.grupo);
 
   const cuerpos = []; // todo lo que se puede señalar o visitar
-  function crear(info, padre, textura) {
+  function crear(info, padre, material, forma) {
     const grupo = new THREE.Group(), interno = new THREE.Group(); // interno: se escala según el modo
-    const bola = new THREE.Mesh(new THREE.SphereGeometry(info.tam, 40, 40),
-      new THREE.MeshStandardMaterial({ map: textura, roughness: .9 }));
+    const bola = new THREE.Mesh(forma || new THREE.SphereGeometry(info.tam, 40, 40),
+      new THREE.MeshStandardMaterial({ roughness: .9, ...material }));
     interno.add(bola);
     grupo.add(interno);
     const cuerpo = { ...info, grupo, interno, bola, padre, angulo: info.fase || 0 };
@@ -61,7 +61,7 @@
 
   const sistema = new THREE.Group(), orbitas = new THREE.Group();
   const planetas = PLANETAS.map((p, i) => {
-    const planeta = crear({ ...p, fase: i * 2.4, giro: .5 * 88 / p.dias }, null, astros.textura(p.tipo, p.color));
+    const planeta = crear({ ...p, fase: i * 2.4, giro: .5 * 88 / p.dias }, null, { map: astros.textura(p.tipo, p.color) });
     planeta.orbita = linea(p.radio, '#ffffff', p.seccion ? .28 : .13);
     orbitas.add(planeta.orbita);
     sistema.add(planeta.grupo);
@@ -74,20 +74,31 @@
       });
     }
     (p.lunas || []).forEach((l, k) => {
-      const luna = crear({ ...l, tam: .24, radio: p.tam * 2.4 + .5 + k * .45, giro: .5 - k * .08, fase: k * 1.7 }, planeta, astros.textura('roca', l.color));
-      planeta.interno.add(linea(luna.radio, l.color, .25), luna.grupo);
+      const luna = crear({ ...l, tam: .3, radio: p.tam * 2.4 + .5 + k * .45, giro: .5 - k * .08, fase: k * 1.7 }, planeta,
+        (mapa => ({ map: mapa, bumpMap: mapa, bumpScale: 3, roughness: 1 }))(astros.crateres(l.color)),
+        astros.irregular(new THREE.SphereGeometry(1, 48, 48), .24, .22, k * 7));
+      planeta.interno.add(luna.grupo);
     });
     return planeta;
   });
   const astroSol = { ...SOL, grupo: sol.grupo, escala: 1 };
 
   // Cinturón de asteroides, entre Marte y Júpiter
-  const total = movil ? 900 : 2200;
-  const rocas = Array.from({ length: total }, () => ({ f: .28 + Math.random() * .44, a: Math.random() * Math.PI * 2, y: (Math.random() - .5) * .5 }));
-  const cinturon = puntos(new Float32Array(total * 3), null, .09);
-  cinturon.material.color.set('#b9ab98');
-  cinturon.frustumCulled = false;
-  sistema.add(cinturon);
+  const porForma = movil ? 160 : 380;
+  const material = new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true });
+  const molde = new THREE.Object3D(), tinte = new THREE.Color();
+  const cinturon = [0, 1, 2, 3].map(n => {
+    const malla = new THREE.InstancedMesh(astros.irregular(new THREE.IcosahedronGeometry(1, 1), 1, 1.3, n * 11), material, porForma);
+    malla.frustumCulled = false;
+    const rocas = Array.from({ length: porForma }, (_, i) => {
+      malla.setColorAt(i, tinte.setHSL(.06 + Math.random() * .04, .08 + Math.random() * .14, .3 + Math.random() * .3));
+      const t = .025 + Math.random() ** 4 * .17; // muchas pequeñas, pocas grandes
+      return { f: .26 + (Math.random() + Math.random()) * .24, a: Math.random() * Math.PI * 2, y: (Math.random() - .5) * .7,
+        tam: [t * (.7 + Math.random() * .8), t * (.5 + Math.random() * .6), t], giro: Math.random() * 6, vel: .2 + Math.random() };
+    });
+    sistema.add(malla);
+    return { malla, rocas };
+  });
   escena.add(orbitas, sistema);
 
   // Escalas. En "tamanos" las órbitas se abren para que el Sol real quepa; en "distancias" todo se encoge.
@@ -300,12 +311,17 @@
     });
     planetas.forEach(p => p.orbita.scale.setScalar(p.radio));
     const marte = planetas[3].radio, jupiter = planetas[4].radio;
-    const pos = cinturon.geometry.attributes.position;
-    rocas.forEach((roca, i) => {
-      const r = marte + (jupiter - marte) * roca.f, a = roca.a + tiempo * .02;
-      pos.setXYZ(i, Math.cos(a) * r, roca.y, Math.sin(a) * r);
+    cinturon.forEach(({ malla, rocas }) => {
+      rocas.forEach((roca, k) => {
+        const r = marte + (jupiter - marte) * roca.f, a = roca.a + tiempo * .02, g = roca.giro + tiempo * roca.vel;
+        molde.position.set(Math.cos(a) * r, roca.y, Math.sin(a) * r);
+        molde.rotation.set(g, g * .7, roca.giro);
+        molde.scale.set(...roca.tam);
+        molde.updateMatrix();
+        malla.setMatrixAt(k, molde.matrix);
+      });
+      malla.instanceMatrix.needsUpdate = true;
     });
-    pos.needsUpdate = true;
     if (intro.progress() === 1) sol.grupo.scale.setScalar(astroSol.escala);
 
     escena.updateMatrixWorld();

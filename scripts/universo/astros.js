@@ -93,5 +93,34 @@ function crearAstros(THREE) {
     return { grupo, animar: t => { material.uniforms.t.value = t; corona.scale.setScalar(radio * (4.6 + Math.sin(t * 1.7) * .25)); } };
   }
 
-  return { textura, halo, sprite, sol };
+  // Deforma una malla con ruido según la posición: los vértices compartidos no se separan
+  function irregular(geo, radio, fuerza, semilla) {
+    const pos = geo.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      const d = v.clone().normalize().multiplyScalar(1.7);
+      v.multiplyScalar(1 + (fractal(d.x + semilla, d.y, d.z) - .5) * fuerza);
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    geo.scale(radio, radio, radio);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  // Superficie lunar: regolito con manchas y cráteres de borde claro
+  function crateres(color) {
+    return lienzo(512, 256, (g, w, h) => {
+      g.fillStyle = color; g.fillRect(0, 0, w, h);
+      const punto = (x, y, r, estilo) => { g.fillStyle = estilo; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+      for (let i = 0; i < 3500; i++) punto(Math.random() * w, Math.random() * h, Math.random() * 2.2, i % 2 ? '#00000030' : '#ffffff1c');
+      for (let i = 0; i < 90; i++) {
+        const x = Math.random() * w, y = Math.random() * h, r = 2 + Math.random() ** 3 * 26;
+        punto(x, y, r, '#ffffff38'); // borde
+        punto(x + r * .12, y + r * .12, r * .82, '#00000048'); // hondonada
+        punto(x + r * .3, y + r * .3, r * .45, color + '80'); // fondo
+      }
+    });
+  }
+
+  return { textura, halo, sprite, sol, irregular, crateres };
 }
