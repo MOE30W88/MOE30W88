@@ -1,7 +1,7 @@
 // Universo IronCat: entrada de constelación y sistema solar donde cada planeta es una sección.
 (async () => {
   const $ = s => document.querySelector(s);
-  const nav = $('.planetas'), ficha = $('.ficha'), canvas = $('#cielo'), datos = $('.datos'), controles = $('.controles');
+  const nav = $('.planetas'), ficha = $('.ficha'), canvas = $('#cielo'), dato = $('.dato'), controles = $('.controles');
   let THREE, renderer;
   try {
     THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
@@ -17,12 +17,11 @@
 
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const movil = matchMedia('(max-width: 700px)').matches;
-  const escalaOrbita = movil ? .65 : 1;
   const duracion = s => quieto ? 0 : s;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const escena = new THREE.Scene();
-  const camara = new THREE.PerspectiveCamera(50, 1, .1, 600);
-  escena.add(new THREE.AmbientLight('#aab2e0', 1.1), new THREE.PointLight('#fff0d0', 420, 0, 1.5));
+  const camara = new THREE.PerspectiveCamera(50, 1, .01, 900);
+  escena.add(new THREE.AmbientLight('#aab2e0', .7), new THREE.PointLight('#fff0d0', 2.4, 0, 0));
   const astros = crearAstros(THREE);
 
   const puntos = (posiciones, colores, tam) => {
@@ -34,65 +33,79 @@
 
   const lejos = new Float32Array((movil ? 900 : 2200) * 3);
   for (let i = 0; i < lejos.length; i += 3) {
-    const v = new THREE.Vector3().randomDirection().multiplyScalar(90 + Math.random() * 150);
+    const v = new THREE.Vector3().randomDirection().multiplyScalar(220 + Math.random() * 300);
     lejos.set([v.x, v.y, v.z], i);
   }
-  const estrellas = puntos(lejos, null, .45);
-  const sol = astros.sol(2.2);
+  const estrellas = puntos(lejos, null, 1.1);
+  const sol = astros.sol(SOL.tam);
   escena.add(estrellas, sol.grupo);
 
-  const cuerpos = []; // todo lo que se puede visitar
-  const orbitas = [];
-  function crear(datosCuerpo, padre, textura) {
-    const grupo = new THREE.Group();
-    const bola = new THREE.Mesh(new THREE.SphereGeometry(datosCuerpo.tam, 40, 40),
+  const cuerpos = []; // todo lo que se puede señalar o visitar
+  function crear(info, padre, textura) {
+    const grupo = new THREE.Group(), interno = new THREE.Group(); // interno: se escala según el modo
+    const bola = new THREE.Mesh(new THREE.SphereGeometry(info.tam, 40, 40),
       new THREE.MeshStandardMaterial({ map: textura, roughness: .9 }));
-    grupo.add(bola, astros.sprite(astros.halo(datosCuerpo.color + '40'), datosCuerpo.tam * 3.4));
-    const etiqueta = document.createElement('span');
-    etiqueta.innerHTML = `<b style="--color:${datosCuerpo.color}">${datosCuerpo.nombre}</b>`;
-    datos.append(etiqueta);
-    const cuerpo = { ...datosCuerpo, grupo, bola, etiqueta, padre, angulo: datosCuerpo.fase || 0 };
-    bola.userData.cuerpo = cuerpo;
+    interno.add(bola);
+    grupo.add(interno);
+    const cuerpo = { ...info, grupo, interno, bola, padre, angulo: info.fase || 0 };
     cuerpos.push(cuerpo);
     return cuerpo;
   }
-  const anilloPlano = (interior, exterior, color, opacity) => {
-    const m = new THREE.Mesh(new THREE.RingGeometry(interior, exterior, 160),
-      new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false }));
-    m.rotation.x = -Math.PI / 2;
-    return m;
+  const circulo = new THREE.BufferGeometry().setFromPoints(
+    Array.from({ length: 256 }, (_, i) => new THREE.Vector3(Math.cos(i / 256 * Math.PI * 2), 0, Math.sin(i / 256 * Math.PI * 2))));
+  const linea = (radio, color, opacity) => {
+    const l = new THREE.LineLoop(circulo, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
+    l.scale.setScalar(radio);
+    return l;
   };
 
-  SECCIONES.forEach(s => {
-    const radio = s.radio * escalaOrbita;
-    const planeta = crear({ ...s, radio }, null, astros.textura(s.tipo, s.color));
-    const orbita = anilloPlano(radio - .02, radio + .02, s.color, .25);
-    orbitas.push(orbita);
-    escena.add(orbita, planeta.grupo);
-    if (s.anillos) {
-      [[1.4, 1.75, .7], [1.85, 2.3, .4]].forEach(([a, b, o]) => {
-        const anillo = anilloPlano(s.tam * a, s.tam * b, s.color, o);
-        anillo.rotation.x += .42;
-        planeta.grupo.add(anillo);
+  const sistema = new THREE.Group(), orbitas = new THREE.Group();
+  const planetas = PLANETAS.map((p, i) => {
+    const planeta = crear({ ...p, fase: i * 2.4, giro: .5 * 88 / p.dias }, null, astros.textura(p.tipo, p.color));
+    planeta.orbita = linea(p.radio, '#ffffff', p.seccion ? .28 : .13);
+    orbitas.add(planeta.orbita);
+    sistema.add(planeta.grupo);
+    if (p.anillos) {
+      [[1.3, 1.75, .75], [1.82, 2.2, .4]].forEach(([a, b, o]) => {
+        const anillo = new THREE.Mesh(new THREE.RingGeometry(p.tam * a, p.tam * b, 128),
+          new THREE.MeshBasicMaterial({ color: p.color, transparent: true, opacity: o, side: THREE.DoubleSide, depthWrite: false }));
+        anillo.rotation.x = -Math.PI / 2 + .42;
+        planeta.interno.add(anillo);
       });
     }
-    (s.lunas || []).forEach((l, i) => {
-      const luna = crear({ ...l, tam: .32, radio: s.tam + .8 + i * .55, vel: .5 - i * .08, fase: i * 1.7 }, planeta, astros.textura('roca', l.color));
-      planeta.grupo.add(anilloPlano(luna.radio - .008, luna.radio + .008, l.color, .2), luna.grupo);
+    (p.lunas || []).forEach((l, k) => {
+      const luna = crear({ ...l, tam: .24, radio: p.tam * 2.4 + .5 + k * .45, giro: .5 - k * .08, fase: k * 1.7 }, planeta, astros.textura('roca', l.color));
+      planeta.interno.add(linea(luna.radio, l.color, .25), luna.grupo);
     });
+    return planeta;
   });
+  const astroSol = { ...SOL, grupo: sol.grupo, escala: 1 };
 
-  // Contacto: un cometa con estela en una órbita alargada
-  const cometa = crear({ ...CONTACTO, fase: 3.6, vel: .12 }, null, astros.textura('roca', CONTACTO.color));
-  cometa.cometa = true;
-  const enElipse = (a, v) => v.set((Math.cos(a) * 15 + 4) * escalaOrbita, Math.sin(a) * 1.5, Math.sin(a) * 8 * escalaOrbita);
-  const estela = new Float32Array(160 * 3), colorEstela = new Float32Array(160 * 3);
-  for (let i = 0; i < 160; i++) colorEstela.set([.3 * (1 - i / 160), .75 * (1 - i / 160), 1 - i / 160], i * 3);
-  const cola = puntos(estela, colorEstela, .22);
-  cola.material.blending = THREE.AdditiveBlending;
-  cola.material.depthWrite = false;
-  cola.frustumCulled = false;
-  escena.add(cometa.grupo, cola);
+  // Cinturón de asteroides, entre Marte y Júpiter
+  const total = movil ? 900 : 2200;
+  const rocas = Array.from({ length: total }, () => ({ f: .28 + Math.random() * .44, a: Math.random() * Math.PI * 2, y: (Math.random() - .5) * .5 }));
+  const cinturon = puntos(new Float32Array(total * 3), null, .09);
+  cinturon.material.color.set('#b9ab98');
+  cinturon.frustumCulled = false;
+  sistema.add(cinturon);
+  escena.add(orbitas, sistema);
+
+  // Escalas. En "tamanos" las órbitas se abren para que el Sol real quepa; en "distancias" todo se encoge.
+  const solReal = 1.5 / 142984 * SOL.km / 2;
+  const MODOS = {
+    compacta: { sol: 1, radio: p => p.radio, escala: () => 1, base: [46, 40] },
+    tamanos: { sol: solReal * 2 / SOL.tam, radio: p => p.radio + 8, escala: p => p.km / 142984 * 1.5 * 2 / p.tam / 2, base: [66, 56] },
+    distancias: { sol: .1, radio: p => p.mkm / 4495.1 * 40, escala: () => .18, base: [74, 62] },
+  };
+  let modo = MODOS.compacta;
+  function medidas(nombre, segundos) {
+    modo = MODOS[nombre];
+    gsap.to(astroSol, { escala: modo.sol, duration: segundos });
+    planetas.forEach(p => {
+      gsap.to(p, { radio: modo.radio(PLANETAS.find(x => x.id === p.id)), duration: segundos, ease: 'power2.inOut' });
+      gsap.to(p.interno.scale, { x: modo.escala(p), y: modo.escala(p), z: modo.escala(p), duration: segundos });
+    });
+  }
 
   // Entrada: las estrellas forman el gato y luego se hunden en el centro para encender el sol
   const n = EMBLEMA_PUNTOS.length / 5;
@@ -110,24 +123,24 @@
 
   const vista = { giro: 0, alto: movil ? .8 : .42, dist: 40, foco: 0, zoom: 1 };
   const mezcla = { formar: 0, hundir: 0 };
-  let elegido = null, base = 40, pausa = false, arrastre = null, recorrido = null;
+  let elegido = null, senalado = null, base = 46, pausa = false, arrastre = null, recorrido = null;
   const centro = new THREE.Vector3(), mira = new THREE.Vector3(), dir = new THREE.Vector3(), punto = new THREE.Vector3();
 
   function ajustar() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
     camara.aspect = w / h;
-    base = Math.max(32, 24 / camara.aspect);
+    base = Math.max(modo.base[0], modo.base[1] * .7 / camara.aspect);
     if (!elegido) vista.dist = base;
   }
   addEventListener('resize', ajustar);
   ajustar();
 
-  const mundos = [...SECCIONES.map(s => s.id), CONTACTO.id].map(id => cuerpos.find(c => c.id === id));
+  const mundos = ORDEN_SECCIONES.map(id => planetas.find(p => p.id === id));
   const botones = mundos.map(c => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = c.nombre;
+    b.textContent = c.seccion;
     b.style.setProperty('--color', c.color);
     b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', () => { detener(); visitar(c); });
@@ -135,14 +148,20 @@
     return b;
   });
 
+  const distancia = c => {
+    if (c === astroSol) return SOL.tam * astroSol.escala * 6;
+    const escala = (c.padre || c).interno.scale.x;
+    return escala * (c.lunas ? 12 : c.padre ? 3.5 : c.tam * 8);
+  };
+
   function visitar(cuerpo) {
     intro.progress(1);
     elegido = cuerpo;
     const seccion = cuerpo && (cuerpo.padre || cuerpo);
     mundos.forEach((m, i) => botones[i].setAttribute('aria-pressed', String(m === seccion)));
-    ficha.hidden = !cuerpo;
-    if (cuerpo) {
-      ficha.querySelector('h2').textContent = cuerpo.nombre;
+    ficha.hidden = !cuerpo?.html;
+    if (cuerpo?.html) {
+      ficha.querySelector('h2').textContent = cuerpo.seccion || cuerpo.nombre;
       ficha.querySelector('.contenido').innerHTML = cuerpo.html; // contenido propio, fijo en secciones.js
       ficha.querySelector('.lunas').replaceChildren(...cuerpos.filter(c => c.padre === seccion).map(luna => {
         const b = document.createElement('button');
@@ -153,8 +172,7 @@
         return b;
       }));
     }
-    const cerca = cuerpo && (cuerpo.lunas ? 13 : cuerpo.padre ? 4 : cuerpo.tam * 9);
-    gsap.to(vista, { foco: cuerpo ? 1 : 0, dist: cuerpo ? cerca * (movil ? 1.4 : 1) : base, zoom: 1, duration: duracion(1.4), ease: 'power3.inOut', overwrite: 'auto' });
+    gsap.to(vista, { foco: cuerpo ? 1 : 0, dist: cuerpo ? distancia(cuerpo) * (movil ? 1.4 : 1) : base, zoom: 1, duration: duracion(1.4), ease: 'power3.inOut', overwrite: 'auto' });
   }
 
   function detener() {
@@ -166,13 +184,21 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') { detener(); visitar(null); } });
 
   controles.hidden = false;
+  controles.querySelector('select').addEventListener('change', e => {
+    intro.progress(1);
+    detener();
+    visitar(null);
+    medidas(e.target.value, duracion(1.6));
+    base = Math.max(modo.base[0], modo.base[1] * .7 / camara.aspect);
+    gsap.to(vista, { dist: base, alto: e.target.value === 'distancias' ? 1.1 : movil ? .8 : .42, duration: duracion(1.6), overwrite: 'auto' });
+  });
   controles.addEventListener('click', e => {
     const boton = e.target.closest('button');
     if (!boton) return;
     intro.progress(1);
     const accion = boton.dataset.accion;
     if (accion === 'acercar' || accion === 'alejar') {
-      const zoom = THREE.MathUtils.clamp(vista.zoom * (accion === 'acercar' ? .8 : 1.25), .4, 1.7);
+      const zoom = THREE.MathUtils.clamp(vista.zoom * (accion === 'acercar' ? .8 : 1.25), .12, 1.7);
       gsap.to(vista, { zoom, duration: duracion(.5) });
       return;
     }
@@ -190,17 +216,37 @@
     }
     boton.setAttribute('aria-pressed', String(activo));
     if (accion === 'pausa') pausa = activo;
-    if (accion === 'datos') datos.hidden = !activo;
     if (accion === 'vista') gsap.to(vista, { alto: activo ? 1.5 : movil ? .8 : .42, giro: 0, duration: duracion(1.2), ease: 'power3.inOut' });
   });
 
-  const rayo = new THREE.Raycaster();
+  const enPantalla = c => {
+    c.grupo.getWorldPosition(punto).project(camara);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const tam = c === astroSol ? SOL.tam * astroSol.escala : c.tam * (c.padre || c).interno.scale.x;
+    camara.getWorldPosition(dir);
+    const lejos = c.grupo.getWorldPosition(new THREE.Vector3()).distanceTo(dir);
+    return { x: (punto.x + 1) / 2 * w, y: (1 - punto.y) / 2 * h, r: tam / lejos * h / (2 * Math.tan(camara.fov * Math.PI / 360)), visible: punto.z < 1 };
+  };
+  const bajoElPuntero = e => {
+    const r = canvas.getBoundingClientRect(), margen = e.pointerType === 'mouse' ? 10 : 22;
+    let mejor = null, menor = Infinity;
+    [astroSol, ...cuerpos].forEach(c => {
+      const p = enPantalla(c), d = Math.hypot(e.clientX - r.left - p.x, e.clientY - r.top - p.y);
+      if (p.visible && d < p.r + margen && d - p.r < menor) { mejor = c; menor = d - p.r; }
+    });
+    return mejor;
+  };
+
   canvas.addEventListener('pointerdown', e => {
     arrastre = { x: e.clientX, y: e.clientY, movido: 0 };
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', e => {
-    if (!arrastre) return;
+    if (!arrastre) {
+      senalado = bajoElPuntero(e);
+      canvas.style.cursor = senalado ? 'pointer' : '';
+      return;
+    }
     const dx = e.clientX - arrastre.x, dy = e.clientY - arrastre.y;
     arrastre.movido += Math.abs(dx) + Math.abs(dy);
     arrastre.x = e.clientX; arrastre.y = e.clientY;
@@ -209,23 +255,23 @@
   });
   canvas.addEventListener('pointerup', e => {
     if (arrastre && arrastre.movido < 8) {
-      const r = canvas.getBoundingClientRect();
-      rayo.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camara);
-      const hit = rayo.intersectObjects([sol.grupo.children[0], ...cuerpos.map(c => c.bola)])[0];
-      if (hit) { detener(); visitar(hit.object.userData.cuerpo || null); }
+      const cuerpo = bajoElPuntero(e);
+      senalado = cuerpo; // en pantallas táctiles el toque muestra el dato
+      if (cuerpo) { detener(); visitar(cuerpo === astroSol ? null : cuerpo); }
     }
     arrastre = null;
   });
+  canvas.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') senalado = null; });
   canvas.addEventListener('pointercancel', () => { arrastre = null; });
 
-  const ocultos = [...mundos.map(c => c.grupo), ...orbitas, cola];
+  const ocultos = [sistema, orbitas];
   [sol.grupo, ...ocultos].forEach(o => o.scale.setScalar(.001));
   const intro = gsap.timeline()
     .to(mezcla, { formar: 1, duration: 2.4, ease: 'power3.inOut' })
     .to(mezcla, { hundir: 1, duration: 1.1, ease: 'power3.in' }, '+=.8')
     .to(sol.grupo.scale, { x: 1, y: 1, z: 1, duration: 1, ease: 'back.out(1.6)' }, '-=.25')
     .to(gato.material, { opacity: 0, duration: .4 }, '<')
-    .to(ocultos.map(o => o.scale), { x: 1, y: 1, z: 1, duration: .8, stagger: .06 }, '<.3');
+    .to(ocultos.map(o => o.scale), { x: 1, y: 1, z: 1, duration: 1 }, '<.3');
   if (quieto) intro.progress(1);
 
   const reloj = new THREE.Clock();
@@ -247,17 +293,20 @@
     }
 
     cuerpos.forEach(c => {
-      // el visitado se detiene, igual que el planeta que sostiene a una luna visitada
-      if (c !== elegido && c !== elegido?.padre) c.angulo += c.vel * paso;
-      if (c.cometa) enElipse(c.angulo, c.grupo.position);
-      else c.grupo.position.set(Math.cos(c.angulo) * c.radio, 0, Math.sin(c.angulo) * c.radio);
+      // el visitado o señalado se detiene, igual que el planeta que sostiene a una luna visitada
+      if (c !== elegido && c !== elegido?.padre && c !== senalado) c.angulo += c.giro * paso;
+      c.grupo.position.set(Math.cos(c.angulo) * c.radio, 0, Math.sin(c.angulo) * c.radio);
       c.bola.rotation.y += paso * .25;
     });
-    for (let i = 0; i < 160; i++) {
-      enElipse(cometa.angulo - i * .006, punto);
-      estela.set([punto.x + (i % 7 - 3) * i * .001, punto.y + (i % 5 - 2) * i * .0012, punto.z], i * 3);
-    }
-    cola.geometry.attributes.position.needsUpdate = true;
+    planetas.forEach(p => p.orbita.scale.setScalar(p.radio));
+    const marte = planetas[3].radio, jupiter = planetas[4].radio;
+    const pos = cinturon.geometry.attributes.position;
+    rocas.forEach((roca, i) => {
+      const r = marte + (jupiter - marte) * roca.f, a = roca.a + tiempo * .02;
+      pos.setXYZ(i, Math.cos(a) * r, roca.y, Math.sin(a) * r);
+    });
+    pos.needsUpdate = true;
+    if (intro.progress() === 1) sol.grupo.scale.setScalar(astroSol.escala);
 
     escena.updateMatrixWorld();
     if (elegido) elegido.grupo.getWorldPosition(centro);
@@ -271,12 +320,16 @@
     camara.setViewOffset(w, h, movil ? 0 : 170 * vista.foco, movil ? h * .14 * vista.foco : 0, w, h);
     renderer.render(escena, camara);
 
-    if (!datos.hidden) cuerpos.forEach(c => {
-      c.grupo.getWorldPosition(punto).project(camara);
-      // las lunas solo se nombran al acercarse a su planeta
-      const visible = sol.grupo.scale.x > .9 && punto.z < 1 && (!c.padre || elegido === c.padre || elegido?.padre === c.padre);
-      c.etiqueta.hidden = !visible;
-      c.etiqueta.style.transform = `translate(${(punto.x + 1) / 2 * w}px, ${(1 - punto.y) / 2 * h}px) translate(-50%, 14px)`;
-    });
+    // Ficha científica junto al astro señalado
+    const astro = senalado && senalado !== elegido ? senalado : null;
+    dato.hidden = !astro;
+    if (astro) {
+      const p = enPantalla(astro);
+      dato.querySelector('span').textContent = astro.nombre + (astro.seccion ? ` · ${astro.seccion}` : '');
+      dato.querySelector('b').textContent = astro.valor || `${astro.vel} km/h`;
+      dato.querySelector('small').textContent = astro.rotulo || 'Velocidad orbital';
+      dato.classList.toggle('izq', p.x > (movil ? w / 2 : w - 260));
+      dato.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    }
   });
 })();

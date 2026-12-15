@@ -1,20 +1,26 @@
-// Contenido del universo: cada planeta es una sección y las lunas son proyectos.
-// Para sumar una app, agrega una luna.
-const SECCIONES = [
-  { id: 'sobre-mi', nombre: 'Sobre mí', color: '#4aa8ff', tipo: 'tierra', radio: 6, tam: .9, vel: .17, fase: .6,
-    html: '<p>Soy Moisés Soriano y creo juegos y aplicaciones móviles bajo el nombre IronCat Studios, desde El Salvador.</p><p>Cuido cada detalle, desde la primera idea hasta el último ajuste.</p>' },
-  { id: 'proyectos', nombre: 'Proyectos', color: '#c78a5a', tipo: 'gas', radio: 9.8, tam: 1.45, vel: .1, fase: 2.5,
-    html: '<p>Cada luna es un proyecto. Elige uno.</p>',
+// Datos del sistema solar y contenido de cada sección. Para sumar una app, agrega una luna a Saturno.
+// km: diámetro · mkm: distancia media al Sol en millones de km · dias: periodo orbital · vel: km/h
+// radio y tam: medidas de la vista compacta
+const SOL = { id: 'sol', nombre: 'Sol', km: 1391000, tam: 2.4, valor: '5,500 °C', rotulo: 'Temperatura superficial' };
+const PLANETAS = [
+  { id: 'mercurio', nombre: 'Mercurio', color: '#a89f96', tipo: 'roca', km: 4879, mkm: 57.9, dias: 88, vel: '170,503', radio: 4.6, tam: .35 },
+  { id: 'venus', nombre: 'Venus', color: '#e3c48f', tipo: 'gas', km: 12104, mkm: 108.2, dias: 224.7, vel: '126,074', radio: 6.4, tam: .6 },
+  { id: 'tierra', nombre: 'Tierra', color: '#4aa8ff', tipo: 'tierra', km: 12756, mkm: 149.6, dias: 365.25, vel: '107,218', radio: 8.4, tam: .65,
+    seccion: 'Sobre mí', html: '<p>Soy Moisés Soriano y creo juegos y aplicaciones móviles bajo el nombre IronCat Studios, desde El Salvador.</p><p>Cuido cada detalle, desde la primera idea hasta el último ajuste.</p>' },
+  { id: 'marte', nombre: 'Marte', color: '#d0673f', tipo: 'roca', km: 6792, mkm: 227.9, dias: 687, vel: '86,677', radio: 10.4, tam: .45,
+    seccion: 'Contacto', html: '<p>¿Tienes una idea? Conversemos.</p><p><a href="../index.html#contacto">Ir a contacto ↗</a></p>' },
+  { id: 'jupiter', nombre: 'Júpiter', color: '#d9ae80', tipo: 'gas', km: 142984, mkm: 778.6, dias: 4333, vel: '47,002', radio: 15.2, tam: 1.5,
+    seccion: 'Tecnologías', html: '<p>Lo que uso para construir:</p><ul><li>Unity 6 y C#</li><li>TypeScript, JavaScript y Python</li><li>Capacitor, Vite y Canvas 2D</li><li>Three.js y GSAP</li></ul>' },
+  { id: 'saturno', nombre: 'Saturno', color: '#e3cc94', tipo: 'gas', anillos: true, km: 120536, mkm: 1433.5, dias: 10759, vel: '34,701', radio: 20, tam: 1.25,
+    seccion: 'Proyectos', html: '<p>Cada luna es un proyecto. Elige uno.</p>',
     lunas: [
-      { id: 'sudoku', nombre: 'Sudoku', color: '#7f9cff', html: '<p>Lógica con cuatro niveles, reto diario y estadísticas.</p><small>Unity 6 · C#</small>' },
-      { id: 'buscaminas', nombre: 'Buscaminas', color: '#6fd08c', html: '<p>El clásico para móvil, con vidas, pistas y dificultad a tu gusto.</p><small>Unity 6 · C# · Python</small>' },
-      { id: 'charadas', nombre: 'Charadas', color: '#e06bd0', html: '<p>Mímica y palabras: inclina el teléfono para acertar o pasar.</p><small>Unity 6 · C#</small>' },
-      { id: 'astrolabio', nombre: 'Astrolabio', color: '#e8b75a', html: '<p>Reloj astronómico interactivo para explorar el cielo y sus ciclos.</p><small>TypeScript · Capacitor · Canvas 2D</small>' },
+      { id: 'sudoku', nombre: 'Sudoku', color: '#7f9cff', valor: 'Unity 6', rotulo: 'Juego móvil', html: '<p>Lógica con cuatro niveles, reto diario y estadísticas.</p><small>Unity 6 · C#</small>' },
+      { id: 'buscaminas', nombre: 'Buscaminas', color: '#6fd08c', valor: 'Unity 6', rotulo: 'Juego móvil', html: '<p>El clásico para móvil, con vidas, pistas y dificultad a tu gusto.</p><small>Unity 6 · C# · Python</small>' },
+      { id: 'charadas', nombre: 'Charadas', color: '#e06bd0', valor: 'Unity 6', rotulo: 'Juego móvil', html: '<p>Mímica y palabras: inclina el teléfono para acertar o pasar.</p><small>Unity 6 · C#</small>' },
+      { id: 'astrolabio', nombre: 'Astrolabio', color: '#e8b75a', valor: 'TypeScript', rotulo: 'Aplicación móvil', html: '<p>Reloj astronómico interactivo para explorar el cielo y sus ciclos.</p><small>TypeScript · Capacitor · Canvas 2D</small>' },
     ] },
-  { id: 'tecnologias', nombre: 'Tecnologías', color: '#d9c38f', tipo: 'gas', anillos: true, radio: 13.6, tam: 1.1, vel: .07, fase: 4.3,
-    html: '<p>Lo que uso para construir:</p><ul><li>Unity 6 y C#</li><li>TypeScript, JavaScript y Python</li><li>Capacitor, Vite y Canvas 2D</li><li>Three.js y GSAP</li></ul>' },
-  { id: 'legal', nombre: 'Legal', color: '#9aa3b5', tipo: 'roca', radio: 17, tam: .75, vel: .05, fase: 1.4,
-    html: '<p>Privacidad y términos de todas las apps.</p><p><a href="../legal/index.html">Centro legal ↗</a></p><p><a href="../legal/privacidad.html">Privacidad ↗</a> · <a href="../legal/terminos.html">Términos ↗</a></p>' },
+  { id: 'urano', nombre: 'Urano', color: '#9fdde0', tipo: 'gas', km: 51118, mkm: 2872.5, dias: 30687, vel: '24,477', radio: 24, tam: .9 },
+  { id: 'neptuno', nombre: 'Neptuno', color: '#4f74e8', tipo: 'gas', km: 49528, mkm: 4495.1, dias: 60190, vel: '19,566', radio: 27.5, tam: .88,
+    seccion: 'Legal', html: '<p>Privacidad y términos de todas las apps.</p><p><a href="../legal/index.html">Centro legal ↗</a></p><p><a href="../legal/privacidad.html">Privacidad ↗</a> · <a href="../legal/terminos.html">Términos ↗</a></p>' },
 ];
-const CONTACTO = { id: 'contacto', nombre: 'Contacto', color: '#8fe6ff', tam: .45,
-  html: '<p>¿Tienes una idea? Conversemos.</p><p><a href="../index.html#contacto">Ir a contacto ↗</a></p>' };
+const ORDEN_SECCIONES = ['tierra', 'saturno', 'jupiter', 'marte', 'neptuno'];
