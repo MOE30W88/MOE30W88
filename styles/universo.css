@@ -1,16 +1,16 @@
 /* Portada: universo IronCat */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #05060f; font-family: system-ui, sans-serif; }
 .universo :where(*) { margin: 0; line-height: normal; }
-.universo { position: relative; height: calc(100vh - 90px); height: calc(100svh - 90px); min-height: 560px; color: #eef2ff; overflow: hidden;
+.universo { position: relative; height: 100vh; height: 100svh; min-height: 560px; color: #eef2ff; overflow: hidden;
   background: radial-gradient(ellipse at 50% 55%, #1b2150 0%, #0a0c1f 45%, #05060f 75%); }
-.universo canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.universo canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .universo canvas:active { cursor: grabbing; }
 .universo .titulo { position: absolute; top: 4vh; left: 0; right: 0; padding: 0 16px; text-align: center; pointer-events: none; }
 .universo .titulo p { letter-spacing: .45em; font-size: .75rem; color: #5cc8ff; }
 .universo .titulo h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); font-weight: 800; letter-spacing: -.02em;
   background: linear-gradient(90deg, #fff, #8fd3ff 55%, #ffd36b); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .universo .titulo .sub { letter-spacing: 0; color: #a9b2d6; font-size: .95rem; }
-.universo .respaldo { position: absolute; top: 55%; left: 50%; translate: -50% -50%; width: min(45vw, 260px); }
-.con-3d .universo .respaldo { display: none; }
 .universo .sin-js { position: absolute; bottom: 24px; width: 100%; text-align: center; }
 
 /* Ficha de sección */
@@ -54,4 +54,13 @@
   .universo .dato div { left: 30px; bottom: 16px; }
   .universo .dato.izq div { left: auto; right: 30px; }
   .universo .dato b { font-size: 1.15rem; }
+}
+
+/* Ventana flotante junto al astro elegido, unida con una línea guía */
+.universo .ficha { left: 0; top: 0; right: auto; translate: none; max-height: 60%; }
+.universo .guia { position: absolute; top: 0; left: 0; height: 1px; background: #ffffffb0; transform-origin: left; pointer-events: none; }
+.universo .guia[hidden] { display: none; }
+@media (max-width: 700px) {
+  .universo .ficha { left: 16px; right: 16px; top: auto; bottom: 180px; max-height: 34%; }
+  .universo .guia { display: none; }
 }

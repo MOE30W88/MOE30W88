@@ -42,7 +42,9 @@ Reloj astronómico interactivo para Android con vistas de astrolabio, día y noc
 
 ## Portada
 
-La primera pantalla es un sistema solar interactivo (Three.js y GSAP): `styles/universo.css` y `scripts/universo/`. Para sumar una app, agrega una luna en `scripts/universo/secciones.js`.
+La portada (`index.html`) es un sistema solar interactivo (Three.js y GSAP): `styles/universo.css` y `scripts/universo/`. Para sumar una app, agrega una luna en `scripts/universo/secciones.js`.
+
+La página anterior se conserva en `secciones-anteriores.html` y los documentos legales en `legal/`; ambos sin enlace desde la portada por ahora.
 
 ## Abrir localmente
 
