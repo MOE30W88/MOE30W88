@@ -8,7 +8,7 @@ const PLANETAS = [
   { id: 'tierra', nombre: 'Tierra', color: '#4aa8ff', tipo: 'tierra', km: 12756, mkm: 149.6, dias: 365.25, vel: '107,218', radio: 8.4, tam: .65,
     seccion: 'Sobre mí', html: '<p>Soy Moisés Soriano y creo juegos y aplicaciones móviles bajo el nombre IronCat Studios, desde El Salvador.</p><p>Cuido cada detalle, desde la primera idea hasta el último ajuste.</p>' },
   { id: 'marte', nombre: 'Marte', color: '#d0673f', tipo: 'roca', km: 6792, mkm: 227.9, dias: 687, vel: '86,677', radio: 10.4, tam: .45,
-    seccion: 'Contacto', html: '<p>¿Tienes una idea? Conversemos.</p><p><a href="../index.html#contacto">Ir a contacto ↗</a></p>' },
+    seccion: 'Contacto', html: '<p>¿Tienes una idea? Conversemos.</p><p><a href="#contacto">Ir a contacto ↗</a></p>' },
   { id: 'jupiter', nombre: 'Júpiter', color: '#d9ae80', tipo: 'gas', km: 142984, mkm: 778.6, dias: 4333, vel: '47,002', radio: 15.2, tam: 1.5,
     seccion: 'Tecnologías', html: '<p>Lo que uso para construir:</p><ul><li>Unity 6 y C#</li><li>TypeScript, JavaScript y Python</li><li>Capacitor, Vite y Canvas 2D</li><li>Three.js y GSAP</li></ul>' },
   { id: 'saturno', nombre: 'Saturno', color: '#e3cc94', tipo: 'gas', anillos: true, km: 120536, mkm: 1433.5, dias: 10759, vel: '34,701', radio: 20, tam: 1.25,
@@ -21,6 +21,6 @@ const PLANETAS = [
     ] },
   { id: 'urano', nombre: 'Urano', color: '#9fdde0', tipo: 'gas', km: 51118, mkm: 2872.5, dias: 30687, vel: '24,477', radio: 24, tam: .9 },
   { id: 'neptuno', nombre: 'Neptuno', color: '#4f74e8', tipo: 'gas', km: 49528, mkm: 4495.1, dias: 60190, vel: '19,566', radio: 27.5, tam: .88,
-    seccion: 'Legal', html: '<p>Privacidad y términos de todas las apps.</p><p><a href="../legal/index.html">Centro legal ↗</a></p><p><a href="../legal/privacidad.html">Privacidad ↗</a> · <a href="../legal/terminos.html">Términos ↗</a></p>' },
+    seccion: 'Legal', html: '<p>Privacidad y términos de todas las apps.</p><p><a href="legal/index.html">Centro legal ↗</a></p><p><a href="legal/privacidad.html">Privacidad ↗</a> · <a href="legal/terminos.html">Términos ↗</a></p>' },
 ];
 const ORDEN_SECCIONES = ['tierra', 'saturno', 'jupiter', 'marte', 'neptuno'];
