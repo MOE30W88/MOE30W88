@@ -2,64 +2,53 @@
   <img src="public/images/ironcat-emblem.webp" alt="Emblema de IronCat Studios" width="132" />
 </p>
 
-<h1 align="center">IronCat Studios</h1>
-<p align="center">Moisés Soriano · Desarrollador frontend y creador de juegos y aplicaciones móviles</p>
+<h1 align="center">Moisés Soriano · IronCat Studios</h1>
+<p align="center">Desarrollo de juegos y aplicaciones móviles · Análisis de datos<br>
+<a href="https://moe30w88.github.io/MoisesSoriano-IronCatStudios/"><b>Explora mi universo →</b></a></p>
 
-Este repositorio contiene el sitio de presentación de IronCat Studios y un recorrido por los proyectos en desarrollo. La página está hecha con HTML, CSS y JavaScript, con estilos mobile-first y sin dependencias de instalación.
+## Sobre mí
+
+Soy autodidacta y llevo más de 15 años aprendiendo y poniendo en práctica lo que aprendo. Mi área principal es el análisis de datos (Excel y VBA, Python y SQL), pero el desarrollo web y móvil siempre me ha apasionado. Hoy me enfoco en juegos móviles y apps de nicho bajo mi sello IronCat Studios, desde El Salvador.
 
 ## Proyectos
 
-### Sudoku
+| | Proyecto | Plataforma | Tecnologías |
+|---|---|---|---|
+| <img src="public/images/sudoku.webp" width="40" alt=""> | **Sudoku**: cuatro niveles, reto diario y estadísticas | Móvil | Unity 6, C# |
+| <img src="public/images/buscaminas.webp" width="40" alt=""> | **Buscaminas**: vidas, pistas y dificultad a tu gusto | Móvil | Unity 6, C#, Python |
+| <img src="public/images/charadas.webp" width="40" alt=""> | **Charadas**: mímica y palabras inclinando el teléfono | Móvil | Unity 6, C# |
+| <img src="public/images/astrolabio.webp" width="40" alt=""> | **Ad Astra**: reloj astronómico interactivo | Móvil y web | TypeScript, Vite, Capacitor, Canvas 2D |
+| 🎮 | **Nuevo juego** (en desarrollo) | Windows | por definir |
 
-Juego móvil de lógica con cuatro niveles, tableros de solución única, notas, pistas, deshacer, guardado automático, reto diario, tutorial y estadísticas.
+## Tecnologías
 
-**Tecnologías:** Unity 6, C#, Universal Render Pipeline 2D, Google Mobile Ads.
+**Móvil y juegos** <img src="public/tech/unity.svg" width="28" height="28" alt="Unity" title="Unity"> <img src="public/tech/python.svg" width="28" height="28" alt="Python" title="Python"> <img src="public/tech/typescript.svg" width="28" height="28" alt="TypeScript" title="TypeScript"> <img src="public/tech/vite.svg" width="28" height="28" alt="Vite" title="Vite"> <img src="public/tech/capacitor.svg" width="28" height="28" alt="Capacitor" title="Capacitor"> C#
 
-### Buscaminas
+**Web** <img src="public/tech/html5.svg" width="28" height="28" alt="HTML" title="HTML"> <img src="public/tech/css3.svg" width="28" height="28" alt="CSS" title="CSS"> <img src="public/tech/javascript.svg" width="28" height="28" alt="JavaScript" title="JavaScript"> <img src="public/tech/threedotjs.svg" width="28" height="28" alt="Three.js" title="Three.js"> <img src="public/tech/greensock.svg" width="28" height="28" alt="GSAP" title="GSAP"> <img src="public/tech/git.svg" width="28" height="28" alt="Git" title="Git"> <img src="public/tech/githubpages.svg" width="28" height="28" alt="GitHub Pages" title="GitHub Pages">
 
-Juego móvil con dificultad, vidas y tiempo configurables; modos de revelar y marcar, pistas, pausa, guardado y estadísticas. Los tableros se preparan con un generador externo en Python.
+**Datos** Excel · VBA · Python · SQL
 
-**Tecnologías:** Unity 6, C#, Universal Render Pipeline 2D, Google Mobile Ads, UMP y Python para el generador de niveles.
+## Contacto
 
-### Charadas
+[moises.soriano.dev@gmail.com](mailto:moises.soriano.dev@gmail.com) · [GitHub @MOE30W88](https://github.com/MOE30W88)
 
-Juego de palabras y mímica controlado inclinando el teléfono. Incluye partidas exprés, por equipos y contrarreloj, con packs en español e inglés.
+---
 
-**Tecnologías:** Unity 6, C#, uGUI, JSON y sensor de inclinación.
+## Este repositorio
 
-### Ad Astra
+Mi carta de presentación: un sistema solar interactivo (Three.js y GSAP) donde cada planeta es una sección y cada luna un proyecto. HTML, CSS y JavaScript sin paso de compilación: abre `index.html` o sirve la carpeta con cualquier servidor estático (por ejemplo Live Server).
 
-Reloj astronómico interactivo para Android con vistas de astrolabio, día y noche, zodiaco, calendario, rotación, lunario y sistema solar. Permite elegir lugar y fecha y configurar avisos locales de eventos.
+| Archivo | Contenido |
+|---|---|
+| `index.html`, `styles/universo.css`, `scripts/universo/` | El universo. Planetas y lunas en `secciones.js` |
+| `apps.html` | Capturas de las apps móviles (`public/apps/<app>/*.webp`) |
+| `webs.html` | Apps web y de escritorio |
+| `legal/` | Políticas de cada app |
+| `public/tech/` | Logos de tecnologías ([Simple Icons](https://simpleicons.org), CC0) |
+| `secciones-anteriores.html` | Versión anterior del sitio, sin enlace |
 
-**Tecnologías:** TypeScript, Capacitor 8, Vite, Canvas 2D, geolocalización y notificaciones locales.
-
-## El sitio
-
-- Diseño responsive con enfoque mobile-first.
-- Fichas de proyecto con tecnologías y seis espacios para futuras capturas de pantalla.
-- Tema claro y oscuro, con la preferencia guardada en el navegador.
-- Centro de privacidad y términos por aplicación. Las páginas legales son plantillas y deben completarse antes de publicarlas en Google Play.
-
-## Portada
-
-La portada (`index.html`) es un sistema solar interactivo (Three.js y GSAP): `styles/universo.css` y `scripts/universo/`. Para sumar una app, agrega una luna en `scripts/universo/secciones.js`.
-
-La página anterior se conserva en `secciones-anteriores.html` y los documentos legales en `legal/`; ambos sin enlace desde la portada por ahora.
-
-## Páginas
-
-- `webs.html`: apps web y de escritorio (mismo formato que `apps.html`).
-- `apps.html`: galería de capturas. Para agregar una, guarda el `.webp` en `public/apps/<app>/` y añade su línea en la sección correspondiente.
-- `legal/index.html`: políticas de cada app.
+Para sumar un proyecto: agrega una luna en `scripts/universo/secciones.js` (Saturno = móvil, Júpiter = web y escritorio) y sus capturas en `apps.html` o `webs.html`.
 
 ## Créditos
 
 Estrellas y constelaciones: [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD-3), ver `licencias/d3-celestial.txt`.
-
-## Abrir localmente
-
-No requiere dependencias. Abre `index.html` en el navegador o sirve esta carpeta con cualquier servidor estático. Para las imágenes y las rutas de las páginas legales, conserva la estructura de carpetas del repositorio.
-
-## Tecnologías del sitio
-
-El sitio de presentación está construido con HTML, CSS y JavaScript nativos. El stack web de Ad Astra es independiente: TypeScript, Vite y un renderizador Canvas 2D propio.
