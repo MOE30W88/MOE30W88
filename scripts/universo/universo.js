@@ -10,7 +10,6 @@
   } catch (error) {
     // Sin 3D (sin conexión o sin WebGL): quedan el nombre, el emblema y los enlaces.
     console.warn(error);
-    encenderNombre();
     nav.innerHTML = '<a href="secciones-anteriores.html">Ver sitio sin 3D</a>';
     return;
   }
@@ -279,7 +278,6 @@
     .to(mezcla, { hundir: 1, duration: 1.1, ease: 'power3.in' }, '+=1.8')
     .to(sol.grupo.scale, { x: 1, y: 1, z: 1, duration: 1, ease: 'back.out(1.6)' }, '-=.25')
     .to(gato.material, { opacity: 0, duration: .4 }, '<')
-    .call(encenderNombre, null, '<')
     .to(ocultos.map(o => o.scale), { x: 1, y: 1, z: 1, duration: 1 }, '<.3');
   if (quieto) intro.progress(1);
 
