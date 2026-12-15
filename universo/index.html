@@ -23,22 +23,31 @@
         <p class="sub">Juegos y aplicaciones móviles. Explora mi universo.</p>
       </header>
       <img class="respaldo" src="../public/images/ironcat-emblem.png" alt="Emblema de IronCat Studios" />
-      <div class="datos" aria-hidden="true"></div>
+      <div class="dato" aria-hidden="true" hidden>
+        <i></i>
+        <div><span></span><b></b><small></small></div>
+      </div>
       <aside class="ficha" aria-live="polite" hidden>
         <button class="cerrar" type="button" aria-label="Volver al sistema">×</button>
         <h2></h2>
         <div class="contenido"></div>
         <div class="lunas"></div>
       </aside>
+      <div class="barra">
       <div class="controles" hidden>
+        <select aria-label="Escala del sistema">
+          <option value="compacta">Escala compacta</option>
+          <option value="tamanos">Tamaños reales</option>
+          <option value="distancias">Distancias reales</option>
+        </select>
         <button type="button" data-accion="recorrido" aria-pressed="false">Recorrido</button>
         <button type="button" data-accion="pausa" aria-pressed="false">Pausa</button>
         <button type="button" data-accion="vista" aria-pressed="false">Vista 2D</button>
-        <button type="button" data-accion="datos" aria-pressed="true">Nombres</button>
         <button type="button" data-accion="acercar" aria-label="Acercar">+</button>
         <button type="button" data-accion="alejar" aria-label="Alejar">−</button>
       </div>
       <nav class="planetas" aria-label="Secciones"></nav>
+      </div>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="scripts/emblema.js"></script>
