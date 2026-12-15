@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apps web y de escritorio — IronCat Studios</title>
+    <meta
+      name="description"
+      content="Aplicaciones web y de escritorio de Moisés Soriano: Ad Astra, el reloj astronómico, y un juego para Windows en desarrollo."
+    />
+    <meta name="theme-color" content="#05060f" />
+    <link rel="canonical" href="https://moe30w88.github.io/MoisesSoriano-IronCatStudios/webs.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_SV" />
+    <meta property="og:site_name" content="IronCat Studios" />
+    <meta property="og:title" content="Apps web y de escritorio — IronCat Studios" />
+    <meta
+      property="og:description"
+      content="Aplicaciones web y de escritorio de Moisés Soriano: Ad Astra, el reloj astronómico, y un juego para Windows en desarrollo."
+    />
+    <meta property="og:url" content="https://moe30w88.github.io/MoisesSoriano-IronCatStudios/webs.html" />
+    <meta
+      property="og:image"
+      content="https://moe30w88.github.io/MoisesSoriano-IronCatStudios/public/images/compartir.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/webp" href="public/images/ironcat-emblem.webp" />
+    <link rel="apple-touch-icon" href="public/images/icono-180.png" />
+    <link rel="stylesheet" href="styles/paginas.css" />
+  </head>
+  <body>
+    <canvas class="fondo-cielo" aria-hidden="true"></canvas>
+    <header class="cima">
+      <a class="marca" href="index.html"
+        ><img src="public/images/ironcat-emblem.webp" width="40" height="40" alt="" />IronCat Studios</a
+      >
+      <nav aria-label="Principal">
+        <a href="index.html">Universo</a><a href="apps.html">Móvil</a
+        ><a href="webs.html" aria-current="page">Web y escritorio</a
+        ><a href="legal/index.html">Políticas</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Apps web y de escritorio</h1>
+      <!-- Para sumar capturas: <ul class="galeria horizontal"><li><button type="button"><img ...></button></li></ul> (ver apps.html) -->
+      <section class="app" id="adastra-web" aria-labelledby="t-adastra-web">
+        <header>
+          <img src="public/images/astrolabio.webp" width="72" height="72" alt="" />
+          <div>
+            <h2 id="t-adastra-web">Ad Astra Web</h2>
+            <p>Reloj astronómico interactivo en el navegador, en español e inglés.</p>
+            <small>TypeScript · Vite · Canvas 2D · Próximamente en línea</small>
+          </div>
+        </header>
+      </section>
+      <section class="app" id="juego-windows" aria-labelledby="t-juego-windows">
+        <header>
+          <div>
+            <h2 id="t-juego-windows">Nuevo juego</h2>
+            <p>Un juego para Windows.</p>
+            <small>Windows · En desarrollo</small>
+          </div>
+        </header>
+      </section>
+    </main>
+    <dialog class="visor" aria-label="Captura ampliada">
+      <img alt="" />
+      <button type="button" data-paso="-1" aria-label="Anterior">‹</button>
+      <button type="button" data-paso="1" aria-label="Siguiente">›</button>
+      <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+    </dialog>
+    <footer>© 2026 IronCat Studios · Moisés Soriano</footer>
+    <script src="scripts/galeria.js" defer></script>
+    <script src="scripts/universo/datos-cielo.js" defer></script>
+    <script src="scripts/universo/cielo.js" defer></script>
+    <script src="scripts/fondo-cielo.js" defer></script>
+  </body>
+</html>
