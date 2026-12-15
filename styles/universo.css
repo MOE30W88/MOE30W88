@@ -75,3 +75,15 @@ body { margin: 0; background: #05060f; font-family: system-ui, sans-serif; }
 .universo .ficha a { overflow-wrap: anywhere; }
 .universo .ficha a { color: #5cc8ff; }
 @media (min-width: 701px) { .universo .ficha:has(.retrato) { width: 440px; max-height: 76%; } }
+
+/* Título dorado: marca con el emblema al centro y líneas a los lados del nombre */
+.universo .titulo .marca { display: flex; justify-content: center; align-items: center; gap: 12px; color: #e9c675; }
+.universo .titulo .marca img { width: 34px; height: 34px; }
+.universo .titulo h1 { display: flex; justify-content: center; align-items: center; gap: clamp(10px, 2.5vw, 28px);
+  background: none; color: #f6dea0; }
+.universo .titulo h1::before, .universo .titulo h1::after { content: ""; flex: 0 1 130px; height: 2px;
+  background: linear-gradient(90deg, transparent, #e9c675); }
+.universo .titulo h1::after { transform: scaleX(-1); }
+@media (max-width: 700px) {
+  .universo .titulo h1 { font-size: 1.9rem; white-space: nowrap; }
+}
