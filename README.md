@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/images/ironcat-emblem.png" alt="Emblema de IronCat Studios" width="132" />
+  <img src="public/images/ironcat-emblem.webp" alt="Emblema de IronCat Studios" width="132" />
 </p>
 
 <h1 align="center">IronCat Studios</h1>
@@ -45,6 +45,11 @@ Reloj astronómico interactivo para Android con vistas de astrolabio, día y noc
 La portada (`index.html`) es un sistema solar interactivo (Three.js y GSAP): `styles/universo.css` y `scripts/universo/`. Para sumar una app, agrega una luna en `scripts/universo/secciones.js`.
 
 La página anterior se conserva en `secciones-anteriores.html` y los documentos legales en `legal/`; ambos sin enlace desde la portada por ahora.
+
+## Páginas
+
+- `apps.html`: galería de capturas. Para agregar una, guarda el `.webp` en `public/apps/<app>/` y añade su línea en la sección correspondiente.
+- `legal/index.html`: políticas de cada app.
 
 ## Abrir localmente
 

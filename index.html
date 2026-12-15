@@ -3,21 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moisés Soriano — IronCat Studios | Juegos y apps móviles</title>
+    <meta
+      name="description"
+      content="IronCat Studios, de Moisés Soriano: desarrollo de juegos y aplicaciones móviles. Explora mi universo."
+    />
     <meta name="theme-color" content="#05060f" />
-    <meta name="description" content="IronCat Studios, creado por Moisés Soriano. Juegos y aplicaciones móviles." />
-    <title>IronCat Studios — Moisés Soriano</title>
-    <link rel="icon" href="public/images/ironcat-emblem.png" />
+    <link rel="canonical" href="https://moe30w88.github.io/MoisesSoriano-IronCatStudios/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_SV" />
+    <meta property="og:site_name" content="IronCat Studios" />
+    <meta property="og:title" content="Moisés Soriano — IronCat Studios | Juegos y apps móviles" />
+    <meta
+      property="og:description"
+      content="IronCat Studios, de Moisés Soriano: desarrollo de juegos y aplicaciones móviles. Explora mi universo."
+    />
+    <meta property="og:url" content="https://moe30w88.github.io/MoisesSoriano-IronCatStudios/" />
+    <meta
+      property="og:image"
+      content="https://moe30w88.github.io/MoisesSoriano-IronCatStudios/public/images/compartir.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/webp" href="public/images/ironcat-emblem.webp" />
+    <link rel="apple-touch-icon" href="public/images/icono-180.png" />
     <link rel="stylesheet" href="styles/universo.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Moisés Soriano",
+        "url": "https://moe30w88.github.io/MoisesSoriano-IronCatStudios/",
+        "jobTitle": "Desarrollador de juegos y aplicaciones móviles",
+        "address": { "@type": "PostalAddress", "addressCountry": "SV" },
+        "brand": {
+          "@type": "Brand",
+          "name": "IronCat Studios",
+          "logo": "https://moe30w88.github.io/MoisesSoriano-IronCatStudios/public/images/ironcat-emblem.webp"
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   </head>
   <body>
     <main class="universo">
-          <canvas id="cielo" aria-hidden="true"></canvas>
+      <nav class="solo-lectores" aria-label="Páginas">
+        <a href="apps.html">Apps y juegos de IronCat Studios</a> <a href="legal/index.html">Políticas de las apps</a>
+      </nav>
+      <canvas id="cielo" aria-hidden="true"></canvas>
       <header class="titulo">
         <p>IRONCAT STUDIOS</p>
         <h1>Moisés Soriano</h1>
         <p class="sub">Desarrollo de Juegos y Aplicaciones Móviles. Explora mi Universo.</p>
       </header>
-      
+
       <div class="dato" aria-hidden="true" hidden>
         <i></i>
         <div><span></span><b></b><small></small></div>
@@ -30,19 +68,19 @@
         <div class="lunas"></div>
       </aside>
       <div class="barra">
-      <div class="controles" hidden>
-        <select aria-label="Escala del sistema">
-          <option value="compacta">Escala compacta</option>
-          <option value="tamanos">Tamaños reales</option>
-          <option value="distancias">Distancias reales</option>
-        </select>
-        <button type="button" data-accion="recorrido" aria-pressed="false">Recorrido</button>
-        <button type="button" data-accion="pausa" aria-pressed="false">Pausa</button>
-        <button type="button" data-accion="vista" aria-pressed="false">Vista 2D</button>
-        <button type="button" data-accion="acercar" aria-label="Acercar">+</button>
-        <button type="button" data-accion="alejar" aria-label="Alejar">−</button>
-      </div>
-      <nav class="planetas" aria-label="Secciones"></nav>
+        <div class="controles" hidden>
+          <select aria-label="Escala del sistema">
+            <option value="compacta">Escala compacta</option>
+            <option value="tamanos">Tamaños reales</option>
+            <option value="distancias">Distancias reales</option>
+          </select>
+          <button type="button" data-accion="recorrido" aria-pressed="false">Recorrido</button>
+          <button type="button" data-accion="pausa" aria-pressed="false">Pausa</button>
+          <button type="button" data-accion="vista" aria-pressed="false">Vista 2D</button>
+          <button type="button" data-accion="acercar" aria-label="Acercar">+</button>
+          <button type="button" data-accion="alejar" aria-label="Alejar">−</button>
+        </div>
+        <nav class="planetas" aria-label="Secciones"></nav>
       </div>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>

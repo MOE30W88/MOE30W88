@@ -64,3 +64,8 @@ body { margin: 0; background: #05060f; font-family: system-ui, sans-serif; }
   .universo .ficha { left: 16px; right: 16px; top: auto; bottom: 180px; max-height: 34%; }
   .universo .guia { display: none; }
 }
+
+/* Enlaces para lectores de pantalla y buscadores; visibles al enfocarlos con el teclado */
+.universo .solo-lectores:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.universo .solo-lectores:focus-within { position: absolute; top: 8px; left: 8px; z-index: 2; }
+.universo .solo-lectores a { color: #5cc8ff; }
