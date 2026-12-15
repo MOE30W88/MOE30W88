@@ -31,14 +31,9 @@
     return new THREE.Points(geo, new THREE.PointsMaterial({ size: tam, vertexColors: !!colores, transparent: true }));
   };
 
-  const lejos = new Float32Array((movil ? 900 : 2200) * 3);
-  for (let i = 0; i < lejos.length; i += 3) {
-    const v = new THREE.Vector3().randomDirection().multiplyScalar(220 + Math.random() * 300);
-    lejos.set([v.x, v.y, v.z], i);
-  }
-  const estrellas = puntos(lejos, null, 1.1);
+  const cielo = crearCielo(THREE, renderer.getPixelRatio());
   const sol = astros.sol(SOL.tam);
-  escena.add(estrellas, sol.grupo);
+  escena.add(cielo.grupo, sol.grupo);
 
   const cuerpos = []; // todo lo que se puede señalar o visitar
   function crear(info, padre, material, forma) {
@@ -227,6 +222,7 @@
     }
     boton.setAttribute('aria-pressed', String(activo));
     if (accion === 'pausa') pausa = activo;
+    if (accion === 'cielo') cielo.figuras.visible = activo;
     if (accion === 'vista') gsap.to(vista, { alto: activo ? 1.5 : movil ? .8 : .42, giro: 0, duration: duracion(1.2), ease: 'power3.inOut' });
   });
 
@@ -292,7 +288,7 @@
     const paso = quieto || pausa ? 0 : dt;
     tiempo += paso;
     sol.animar(tiempo);
-    estrellas.rotation.y += paso * .004;
+    cielo.grupo.rotation.y += paso * .004;
 
     gato.visible = gato.material.opacity > 0;
     if (gato.visible) {
@@ -306,7 +302,7 @@
     cuerpos.forEach(c => {
       // el visitado o señalado se detiene, igual que el planeta que sostiene a una luna visitada
       if (c !== elegido && c !== elegido?.padre && c !== senalado) c.angulo += c.giro * paso;
-      c.grupo.position.set(Math.cos(c.angulo) * c.radio, 0, Math.sin(c.angulo) * c.radio);
+      c.grupo.position.set(Math.cos(c.angulo) * c.radio, 0, -Math.sin(c.angulo) * c.radio);
       c.bola.rotation.y += paso * .25;
     });
     planetas.forEach(p => p.orbita.scale.setScalar(p.radio));
@@ -314,7 +310,7 @@
     cinturon.forEach(({ malla, rocas }) => {
       rocas.forEach((roca, k) => {
         const r = marte + (jupiter - marte) * roca.f, a = roca.a + tiempo * .02, g = roca.giro + tiempo * roca.vel;
-        molde.position.set(Math.cos(a) * r, roca.y, Math.sin(a) * r);
+        molde.position.set(Math.cos(a) * r, roca.y, -Math.sin(a) * r);
         molde.rotation.set(g, g * .7, roca.giro);
         molde.scale.set(...roca.tam);
         molde.updateMatrix();
@@ -334,6 +330,7 @@
     // deja libre el espacio que ocupa la ficha
     const w = canvas.clientWidth, h = canvas.clientHeight;
     camara.setViewOffset(w, h, movil ? 0 : 170 * vista.foco, movil ? h * .14 * vista.foco : 0, w, h);
+    cielo.grupo.position.copy(camara.position); // las estrellas están en el infinito
     renderer.render(escena, camara);
 
     // La ventana flota al lado del astro elegido (en celular queda fija abajo, por espacio)
