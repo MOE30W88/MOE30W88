@@ -40,6 +40,10 @@ Reloj astronómico interactivo para Android con vistas de astrolabio, día y noc
 - Tema claro y oscuro, con la preferencia guardada en el navegador.
 - Centro de privacidad y términos por aplicación. Las páginas legales son plantillas y deben completarse antes de publicarlas en Google Play.
 
+## Portada
+
+La primera pantalla es un sistema solar interactivo (Three.js y GSAP): `styles/universo.css` y `scripts/universo/`. Para sumar una app, agrega una luna en `scripts/universo/secciones.js`.
+
 ## Abrir localmente
 
 No requiere dependencias. Abre `index.html` en el navegador o sirve esta carpeta con cualquier servidor estático. Para las imágenes y las rutas de las páginas legales, conserva la estructura de carpetas del repositorio.

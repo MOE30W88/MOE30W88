@@ -10,7 +10,7 @@
   } catch (error) {
     // Sin 3D (sin conexión o sin WebGL): quedan el nombre, el emblema y los enlaces.
     console.warn(error);
-    nav.innerHTML = '<a href="../index.html#sobre-mi">Sobre mí</a><a href="../index.html#proyectos">Proyectos</a><a href="../legal/index.html">Legal</a><a href="../index.html#contacto">Contacto</a>';
+    nav.innerHTML = '<a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="legal/index.html">Legal</a><a href="#contacto">Contacto</a>';
     return;
   }
   document.body.classList.add('con-3d');
@@ -280,6 +280,7 @@
     const dt = Math.min(reloj.getDelta(), .05);
     const paso = quieto || pausa ? 0 : dt;
     tiempo += paso;
+    if (canvas.getBoundingClientRect().bottom < 0) return; // fuera de pantalla: no se dibuja
     sol.animar(tiempo);
     estrellas.rotation.y += paso * .004;
 
