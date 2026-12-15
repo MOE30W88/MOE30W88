@@ -1,7 +1,7 @@
 // Universo IronCat: entrada de constelación y sistema solar donde cada planeta es una sección.
 (async () => {
   const $ = s => document.querySelector(s);
-  const nav = $('.planetas'), ficha = $('.ficha'), canvas = $('#cielo'), dato = $('.dato'), controles = $('.controles');
+  const nav = $('.planetas'), ficha = $('.ficha'), guia = $('.guia'), canvas = $('#cielo'), dato = $('.dato'), controles = $('.controles');
   let THREE, renderer;
   try {
     THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
@@ -10,7 +10,7 @@
   } catch (error) {
     // Sin 3D (sin conexión o sin WebGL): quedan el nombre, el emblema y los enlaces.
     console.warn(error);
-    nav.innerHTML = '<a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="legal/index.html">Legal</a><a href="#contacto">Contacto</a>';
+    nav.innerHTML = '<a href="secciones-anteriores.html">Ver sitio sin 3D</a>';
     return;
   }
   document.body.classList.add('con-3d');
@@ -268,7 +268,7 @@
   [sol.grupo, ...ocultos].forEach(o => o.scale.setScalar(.001));
   const intro = gsap.timeline()
     .to(mezcla, { formar: 1, duration: 2.4, ease: 'power3.inOut' })
-    .to(mezcla, { hundir: 1, duration: 1.1, ease: 'power3.in' }, '+=.8')
+    .to(mezcla, { hundir: 1, duration: 1.1, ease: 'power3.in' }, '+=1.8')
     .to(sol.grupo.scale, { x: 1, y: 1, z: 1, duration: 1, ease: 'back.out(1.6)' }, '-=.25')
     .to(gato.material, { opacity: 0, duration: .4 }, '<')
     .to(ocultos.map(o => o.scale), { x: 1, y: 1, z: 1, duration: 1 }, '<.3');
@@ -280,7 +280,6 @@
     const dt = Math.min(reloj.getDelta(), .05);
     const paso = quieto || pausa ? 0 : dt;
     tiempo += paso;
-    if (canvas.getBoundingClientRect().bottom < 0) return; // fuera de pantalla: no se dibuja
     sol.animar(tiempo);
     estrellas.rotation.y += paso * .004;
 
@@ -320,6 +319,22 @@
     const w = canvas.clientWidth, h = canvas.clientHeight;
     camara.setViewOffset(w, h, movil ? 0 : 170 * vista.foco, movil ? h * .14 * vista.foco : 0, w, h);
     renderer.render(escena, camara);
+
+    // La ventana flota al lado del astro elegido (en celular queda fija abajo, por espacio)
+    const flota = !ficha.hidden && elegido && !matchMedia('(max-width: 700px)').matches;
+    guia.hidden = !flota;
+    if (!flota) ficha.style.transform = '';
+    else {
+      const p = enPantalla(elegido), an = ficha.offsetWidth, al = ficha.offsetHeight;
+      const sep = p.r * (elegido.lunas ? 2.6 : 1.2) + 40;
+      const derecha = p.x + sep + an < w - 12;
+      const x = THREE.MathUtils.clamp(derecha ? p.x + sep : p.x - sep - an, 12, w - an - 12);
+      const y = THREE.MathUtils.clamp(p.y - 70, 12, Math.max(12, h - al - 130));
+      ficha.style.transform = `translate(${x}px, ${y}px)`;
+      const dx = (derecha ? x : x + an) - p.x, dy = y + 28 - p.y, largo = Math.hypot(dx, dy), borde = Math.min(p.r, largo);
+      guia.style.width = `${largo - borde}px`;
+      guia.style.transform = `translate(${p.x + dx / largo * borde}px, ${p.y + dy / largo * borde}px) rotate(${Math.atan2(dy, dx)}rad)`;
+    }
 
     // Ficha científica junto al astro señalado
     const astro = senalado && senalado !== elegido ? senalado : null;
