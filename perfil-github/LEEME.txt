@@ -1,0 +1,4 @@
+Este README es para tu perfil de GitHub. Usa rutas absolutas, así que funciona copiado tal cual.
+1. Crea un repositorio PÚBLICO llamado exactamente MOE30W88 (igual a tu usuario).
+2. Agrega README.md con el contenido de esta carpeta.
+3. Tu perfil mostrará ese README arriba. Esta carpeta se puede borrar después.

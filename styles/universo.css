@@ -94,3 +94,8 @@ body { margin: 0; background: #05060f; font-family: system-ui, sans-serif; }
   -webkit-background-clip: text; background-clip: text; animation: destello 7s ease-in-out 3s infinite; }
 @media (prefers-reduced-motion: reduce) { .universo .titulo h1 span { animation: none; } }
 @keyframes destello { 0% { background-position: 100% 0; } 30%, 100% { background-position: 0 0; } }
+
+/* Distintivos de tecnologías */
+.universo .tecs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.universo .tec { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; color: #eef2ff; background: #ffffff0d; border: 1px solid #ffffff26; border-radius: 99px; padding: 4px 10px 4px 8px; }
+.universo .tec:not(:has(img)) { padding-left: 10px; }
