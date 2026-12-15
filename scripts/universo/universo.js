@@ -258,7 +258,7 @@
     arrastre.movido += Math.abs(dx) + Math.abs(dy);
     arrastre.x = e.clientX; arrastre.y = e.clientY;
     vista.giro -= dx * .005;
-    vista.alto = THREE.MathUtils.clamp(vista.alto + dy * .004, .08, 1.5);
+    vista.alto = THREE.MathUtils.clamp(vista.alto + dy * .004, -1.5, 1.5);
   });
   canvas.addEventListener('pointerup', e => {
     if (arrastre && arrastre.movido < 8) {
